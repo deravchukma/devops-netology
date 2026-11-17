@@ -1,0 +1,12 @@
+spec:
+  containers:
+  - name: teamcity-agent
+    image: jetbrains/teamcity-agent
+    securityContext:
+      privileged: false
+    stdin: false
+    tty: false
+    env:
+    - name: SERVER_URL
+      value: "${server_url}"
+  restartPolicy: Always

@@ -1,0 +1,15 @@
+---
+# Генерируется terraform (terraform/ansible.tf), вручную не править
+all:
+  hosts:
+    nexus-01:
+      ansible_host: ${nexus_ip}
+  children:
+    nexus:
+      hosts:
+        nexus-01:
+  vars:
+    ansible_connection_type: paramiko
+    ansible_user: centos
+    # ВМ создаётся заново - ключ хоста принимаем при первом подключении
+    ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
