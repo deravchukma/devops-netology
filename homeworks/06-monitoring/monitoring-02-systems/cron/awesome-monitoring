@@ -1,0 +1,3 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+* * * * * root /usr/bin/python3 /home/dma/Project/devops-netology/homeworks/06-monitoring/monitoring-02-systems/src/awesome_monitoring.py >> /var/log/awesome-monitoring-cron.log 2>&1
