@@ -1,0 +1,26 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: Telegram
+      receivers:
+        - uid: c2b6b7d1-37cf-499c-86e5-ce5b19f381e1
+          type: telegram
+          settings:
+            bottoken: '[REDACTED]'
+            chatid: "123456789"
+            disable_notification: false
+            disable_web_page_preview: false
+            message: '{{ template "default.message2" . }}'
+            parse_mode: HTML
+            protect_content: false
+          disableResolveMessage: false
+    - orgId: 1
+      name: email
+      receivers:
+        - uid: f2c5bcbe-9c6f-4820-9990-e5a391ca9092
+          type: email
+          settings:
+            addresses: user@example.com
+            message: '{{ template "default.message2" . }}'
+            singleEmail: false
+          disableResolveMessage: false

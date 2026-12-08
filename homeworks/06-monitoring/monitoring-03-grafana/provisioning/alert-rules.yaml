@@ -1,0 +1,625 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: netology
+      folder: netology
+      interval: 1m
+      rules:
+        - uid: f647991b-ca32-4360-b4bb-1187245a7c63
+          title: CPU utilization, %
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: 100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: '{{instance}}'
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - B
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: B
+                type: reduce
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 20
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: f1163673-e431-433d-a2c3-eb33abc8f52a
+          panelId: 1
+          noDataState: NoData
+          execErrState: Error
+          for: 0s
+          annotations:
+            __dashboardUid__: f1163673-e431-433d-a2c3-eb33abc8f52a
+            __panelId__: "1"
+            description: 'Утилизация CPU превысила 20%. Текущее значение: <b>{{ humanize $values.B.Value }}</b>%. Проверьте процессы на узле.'
+            summary: Высокая утилизация CPU на {{ $labels.instance }}
+          labels:
+            role: CPU
+          isPaused: false
+        - uid: c3e0e865-8ac2-4229-9fbe-d1f5207c35a9
+          title: CPU Load Average (1m)
+          condition: E
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load1
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 1m
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load5
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 5m
+                maxDataPoints: 43200
+                range: true
+                refId: B
+            - refId: C
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load15
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 15m
+                maxDataPoints: 43200
+                range: true
+                refId: C
+            - refId: D
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - D
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: D
+                type: reduce
+            - refId: E
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 2
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - E
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: D
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: E
+                type: threshold
+          dashboardUid: f1163673-e431-433d-a2c3-eb33abc8f52a
+          panelId: 2
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: f1163673-e431-433d-a2c3-eb33abc8f52a
+            __panelId__: "2"
+            description: 'Load Average (1m) превысил 2. Текущее значение: <b>{{ humanize $values.D.Value }}</b>.'
+            summary: Высокий Load Average на {{ $labels.instance }}
+          labels:
+            role: LA
+          isPaused: false
+        - uid: cb8ce6f8-43ee-40eb-adc5-b073e8112dff
+          title: CPU Load Average (5m)
+          condition: E
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load1
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 1m
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load5
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 5m
+                maxDataPoints: 43200
+                range: true
+                refId: B
+            - refId: C
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load15
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 15m
+                maxDataPoints: 43200
+                range: true
+                refId: C
+            - refId: D
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - D
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: D
+                type: reduce
+            - refId: E
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 2
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - E
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: D
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: E
+                type: threshold
+          dashboardUid: f1163673-e431-433d-a2c3-eb33abc8f52a
+          panelId: 2
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: f1163673-e431-433d-a2c3-eb33abc8f52a
+            __panelId__: "2"
+            description: 'Load Average (5m) превысил 2. Текущее значение: <b>{{ humanize $values.D.Value }}</b>.'
+            summary: Высокий Load Average на {{ $labels.instance }}
+          labels:
+            role: LA
+          isPaused: false
+        - uid: d6901a41-a016-4c6d-8f6c-9855a7319858
+          title: CPU Load Average (15m)
+          condition: E
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load1
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 1m
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load5
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 5m
+                maxDataPoints: 43200
+                range: true
+                refId: B
+            - refId: C
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_load15
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: LA 15m
+                maxDataPoints: 43200
+                range: true
+                refId: C
+            - refId: D
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - D
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: C
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: D
+                type: reduce
+            - refId: E
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 2
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - E
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: D
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: E
+                type: threshold
+          dashboardUid: f1163673-e431-433d-a2c3-eb33abc8f52a
+          panelId: 2
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: f1163673-e431-433d-a2c3-eb33abc8f52a
+            __panelId__: "2"
+            description: 'Load Average (15m) превысил 2. Текущее значение: <b>{{ humanize $values.D.Value }}</b>.'
+            summary: Высокий Load Average на {{ $labels.instance }}
+          labels:
+            role: LA
+          isPaused: false
+        - uid: b487ec03-8878-4a6f-95cb-489e964c742f
+          title: Free RAM
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_memory_MemAvailable_bytes
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - B
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: B
+                type: reduce
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 2.019942144e+09
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: f1163673-e431-433d-a2c3-eb33abc8f52a
+          panelId: 3
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: f1163673-e431-433d-a2c3-eb33abc8f52a
+            __panelId__: "3"
+            description: 'Свободной RAM осталось меньше 2 GiB. Текущее значение: <b>{{ humanize $values.B.Value }}</b> байт.'
+            summary: Заканчивается оперативная память на {{ $labels.instance }}
+          labels:
+            role: RAM
+          isPaused: false
+        - uid: f187055c-f635-4c63-87af-714a42cb467b
+          title: Free disk space
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 900
+                to: 0
+              datasourceUid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+              model:
+                datasource:
+                    type: prometheus
+                    uid: e9022515-ac9a-42b3-a427-6dd129d1ff0e
+                editorMode: code
+                expr: node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"}
+                instant: false
+                interval: ""
+                intervalMs: 15000
+                legendFormat: '{{mountpoint}}'
+                maxDataPoints: 43200
+                range: true
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - B
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: B
+                type: reduce
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1.675038976e+09
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          dashboardUid: f1163673-e431-433d-a2c3-eb33abc8f52a
+          panelId: 4
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: f1163673-e431-433d-a2c3-eb33abc8f52a
+            __panelId__: "4"
+            description: 'Свободное место на файловой системе ниже порога. Текущее значение: <b>{{ humanize $values.B.Value }}</b> байт.'
+            summary: Заканчивается место на {{ $labels.mountpoint }} ({{ $labels.instance }})
+          labels:
+            role: HDD
+          isPaused: false

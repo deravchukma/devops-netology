@@ -1,0 +1,28 @@
+apiVersion: 1
+policies:
+    - orgId: 1
+      receiver: email
+      group_by:
+        - grafana_folder
+        - alertname
+      routes:
+        - receiver: Telegram
+          object_matchers:
+            - - role
+              - =
+              - CPU
+        - receiver: Telegram
+          object_matchers:
+            - - role
+              - =
+              - LA
+        - receiver: Telegram
+          object_matchers:
+            - - role
+              - =
+              - RAM
+        - receiver: Telegram
+          object_matchers:
+            - - role
+              - =
+              - HDD
